@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/KernelSU-Modules/tools/main/schemas/module.schema.json
+schemaVersion: 1
+id: nuke-oplus
+name: NUKE OPLUS
+summary: "ColorOS（欧加：OPPO / 一加 / 真我）精简模块：隐藏统计、诊断、推送、广告等预装组件，拦截数据采集守护进程，开机给非必要组件断网，可选让 Google 电话 / 信息 / Gboard 接管。"
+description: README.md
+license: GPL-3.0-only
+homepage: https://github.com/emovro/nuke-oplus
+support: https://github.com/emovro/nuke-oplus/issues
+tags:
+  - coloros
+  - oplus
+  - debloat
+  - privacy
+  - firewall
+metamodule: false
+authors:
+  - name: 卷卷有圆
+    url: https://github.com/emovro
+compatibility:
+  androidMinApi: 34
+release:
+  assetPattern: "nuke-oplus-*.zip"

@@ -1,0 +1,46 @@
+# NUKE OPLUS 断网名单：每行一个包名，开机后禁止它联网（Wi-Fi 和移动数据都断）。
+# 想恢复某个应用联网：删掉那一行或在行首加 #，重启生效。
+# 和系统共用身份（uid 小于 10000 或多个包共用一个 uid）的包会被自动跳过，避免把整个系统的网断掉。
+
+# ---- 游戏 ----
+com.oplus.games
+com.oplus.cosa
+com.coloros.gamesettings
+
+# ---- 欧加系统应用 ----
+com.coloros.accessibilityassistant
+com.coloros.floatassistant
+com.coloros.gallery3d
+com.coloros.lockassistant
+com.coloros.scenemode
+com.coloros.smartsidebar
+com.coloros.video
+#com.coloros.weather.service   天气服务：保持联网
+com.oplus.aod
+com.oplus.appdetail
+com.oplus.camera
+com.oplus.colorx
+com.oplus.encryption
+com.oplus.eyeprotect
+com.oplus.keyguard.style.widgets
+com.oplus.screenrecorder
+com.oplus.screenshot
+com.oplus.ttsaccessibilityengine
+com.oplus.uxdesign
+com.oplus.wallpapers
+
+# ---- 欧加预装、装在用户区的应用 ----
+#com.coloros.weather2   天气：保持联网
+com.coloros.calendar
+com.coloros.calculator
+com.coloros.filemanager
+com.coloros.alarmclock
+com.coloros.soundrecorder
+com.coloros.compass2
+
+# ---- 非必要的 AOSP / Google 小组件 ----
+com.android.sdksandbox
+com.android.devicelockcontroller
+com.google.android.printservice.recommendation
+com.google.android.marvin.talkback
+com.google.android.accessibility.switchaccess

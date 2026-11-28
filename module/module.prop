@@ -1,0 +1,7 @@
+id=nuke-oplus
+name=NUKE OPLUS
+version=v1.18
+versionCode=18
+author=卷卷有圆 (酷安同名)
+description=隐藏 178 个欧加/运营商预装组件（统计、诊断、推送、广告、更新等），拦截 11 个数据采集守护进程，开机给 33 个非必要组件断网；Google 电话/联系人/信息/Gboard 齐全时自动接管；连续 3 次开机失败自动停用防砖。自定义名单在 /data/adb/nuke-oplus/，更新不会覆盖。
+updateJson=https://raw.githubusercontent.com/emovro/nuke-oplus/main/update.json
