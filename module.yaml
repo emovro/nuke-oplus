@@ -2,7 +2,7 @@
 schemaVersion: 1
 id: nuke-oplus
 name: NUKE OPLUS
-summary: "ColorOS（欧加：OPPO / 一加 / 真我）精简模块：隐藏统计、诊断、推送、广告等预装组件，拦截数据采集守护进程，开机给非必要组件断网，可选让 Google 电话 / 信息 / Gboard 接管。"
+summary: "ColorOS（欧加：OPPO / 一加 / 真我）精简模块：隐藏统计、诊断、推送、广告等预装组件，拦截数据采集守护进程，给非必要组件断网，屏蔽 OPPO / realme / 一加相关域名，默认电话 / 短信 / 输入法改用 Google（需先装好）。"
 description: README.md
 license: GPL-3.0-only
 homepage: https://github.com/emovro/nuke-oplus
