@@ -1,0 +1,156 @@
+# NUKE OPLUS 屏蔽域名：每行一个完整域名（不支持通配符），开机后解析到空地址。
+# 想恢复：删掉那一行或在行首加 #，重启生效。
+# 来源：抓包实测 + 系统框架代码（oplus-services、oplus-wifi-service 等）+ 系统配置文件
+# （my_stock/my_region 的 app-features、wifi/cellular_network_config 等）。
+# OPPO / realme / 一加 / 欢太的官网、论坛、测试服务器也一并屏蔽（hosts 不支持通配符，只能逐个列出）。
+
+# ---- 联网检测 / MTU 探测（system_server、networkstack，断网名单管不到系统身份）----
+conn-service-eu-04.allawnos.com
+conn-service-eu-05.allawnos.com
+conn-service-us-04.allawnos.com
+conn-service-us-05.allawnos.com
+conn-service-us-07.allawnos.com
+conn-service-us-08.allawnos.com
+conn-service-cn-04.allawntech.com
+conn-service-cn-05.allawntech.com
+conn-service-cn-07.allawntech.com
+conn-service-cn-08.allawntech.com
+conn-service-gl-01.allawntech.com
+
+# ---- 云端下发：配置、插件、系统组件推送 ----
+controlcenter-api-cn.allawntech.com
+rus-service-cn.allawntech.com
+opex-service-cn.allawntech.com
+module-dist-cn.allawntech.com
+component-ota-cn.allawntech.com
+cota-crypto-cn.allawntech.com
+sau-server-cn.allawntech.com
+ota-card-cn.allawntech.com
+ota-recruit-cn.allawntech.com
+featureinfo-service-cn.allawntech.com
+setup-server-cn.allawntech.com
+tobcustomize-api-cn.allawntech.com
+spk-service-cn.allawntech.com
+
+# ---- 统计 / 日志 / 用户追踪上报 ----
+eap-log-cn.allawntech.com
+ilogkit-service-cn.allawntech.com
+moa-upload-cn.allawntech.com
+moa-uploadpre-cn.allawntech.com
+crowd-service-cn.allawntech.com
+icontributor-service-cn.allawntech.com
+dc-dragate-cn.heytapmobi.com
+obus-dctech-cn.heytapmobi.com
+mdp-usertrace-cn.heytapdownload.com
+performance.oppo.com
+traffic-operation-cn.allawntech.com
+classify-app-cn.allawntech.com
+qos-api-cn.allawntech.com
+rfloc-api-cn.allawntech.com
+power-aihub-cn.wanyol.com
+wls-tx-cn.allawntech.com
+
+# ---- 安全中心 / 应用扫描 / 号码识别 ----
+app-sec-cn.heytapmobi.com
+appstore-openapi-cn.heytapmobi.com
+captcha-sec.heytapmobi.com
+tel-num-cn.heytapmobi.com
+login-decrypt-cn.allawntech.com
+minorspace-api-cn.allawntech.com
+euler-saas-cn.heytapmobi.com
+
+# ---- AI / 语音 / 智能推荐（小布等）----
+aisearch-setting-cn.heytapmobi.com
+aitool-infer-cn.heytapmobi.com
+andesbrain-ai-cn.heytapmobi.com
+andesbrain-ai-cn.wanyol.com
+odin-inference-cn.allawntech.com
+atot-si-cn.allawntech.com
+i.bot.heytapmobi.com
+speechassist.heytap.com
+icosa-service-cn.allawntech.com
+icosa-service-cn-01.allawntech.com
+icosa-service-cn-02.allawntech.com
+icosa-service-cn-03.allawntech.com
+service-cosa.wanyol.com
+
+# ---- 云服务 / 账号 / 存储 ----
+cloud.heytap.com
+i-cn01a.ocloud.heytapmobi.com
+ostorage-ocloud-cn.allawntech.com
+ocs-cn-north1.heytapcs.com
+ocs-cn-south1.heytapcs.com
+pc-assistant-cn.allawnfs.com
+muc.heytap.com
+
+# ---- 其他 OPPO 在线服务（天气、主题、表情、推广等，相关组件已隐藏或断网）----
+weather-api-cn.allawntech.com
+weather-server.allawntech.com
+weather-server-gl.allawntech.com
+calculator-api-cn.allawntech.com
+globalcolor-service-cn.allawntech.com
+gui-server-cn.allawntech.com
+lang-server-cn.allawntech.com
+sidebar-apps-cn.allawntech.com
+omoji-apps-cn.allawntech.com
+sticker-apps-cn.heytapmobi.com
+videoeditor-cn01a.soloop.heytapmobi.com
+store-mode-demo.heytapmobi.com
+zhongbao-h5.heytap.com
+brand.heytap.com
+ortc-signal-cn.heytapmobi.com
+recharge.apps.oppomobile.com
+
+# ---- OPPO 自己的 DNS 解析服务（应用可以用它绕过 hosts）----
+httpdns.ocloud.oppomobile.com
+
+# ---- 官网 / 论坛 / 会员 / 商城 ----
+oppo.com
+www.oppo.com
+support.oppo.com
+member.oppo.com
+connect.oppo.com
+hio.oppo.com
+community.oppo.com
+realme.com
+www.realme.com
+c.realme.com
+skindetect-api-cn.realme.com
+oneplus.com
+www.oneplus.com
+community.oneplus.com
+heytap.com
+www.heytap.com
+coloros.com
+www.coloros.com
+oplus.com
+www.oplus.com
+bbs.wanyol.com
+adsfs.heytapimage.com
+odocs.myoas.com
+
+# ---- 系统配置里的其他 OPPO 服务 ----
+icota.coloros.com
+iwisdom.apps.coloros.com
+ota-recruit.coloros.com
+storemode-cn.coloros.com
+tobcustomize.coloros.com
+tobcustomize-pre.coloros.com
+pagekitpage-cdnfs-cn.allawnfs.com
+rtc-api-cn.heytapmobi.com
+
+# ---- 测试 / 开发服务器 ----
+autotest.oplus.com
+autotest.oppo.com
+crowd-service-cn-dev.wanyol.com
+crowd-service-cn-test.wanyol.com
+dfs-server-test.wanyol.com
+dgzx-openapi-cn-test.wanyol.com
+ispk.romtestbj.wanyol.com
+qos-api-cn-dev.wanyol.com
+rfloc-api-cn-dev.wanyol.com
+stickerserver.store-test.wanyol.com
+test-skindetect-api.wanyol.com
+tob-customize-romtest.wanyol.com
+webdist-dev.wanyol.com
+zhongbao-h5-test.wanyol.com

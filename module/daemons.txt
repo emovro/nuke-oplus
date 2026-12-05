@@ -1,0 +1,18 @@
+# NUKE OPLUS 拦截的守护进程：每行一个可执行文件路径，开机后用空文件盖住，它就启动不了。
+# 想恢复：删掉那一行或在行首加 #，重启生效。
+
+# 统计上报
+/system_ext/bin/ostats_pullerd
+/system_ext/bin/ostatsd
+/system_ext/bin/ostats_tpd
+/system_ext/bin/opluscvtmanager
+
+# 诊断/故障采集
+/system_ext/bin/oplus_theia
+/system_ext/bin/oplus_gaia
+/system_ext/bin/gaiaDumpLog
+/system_ext/bin/oplus_kevent
+/system_ext/bin/bsp_kevent
+/system_ext/bin/oplus_trace
+/system_ext/bin/midasd
+/system_ext/bin/criticallog

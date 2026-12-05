@@ -6,20 +6,14 @@ ZIPFILE=$3
 LOG=/data/local/tmp/nuke_installer.log
 exec >>"$LOG" 2>&1
 echo "=== update-binary start $(date) ==="
-if [ -z "$MODPATH" ]; then
-  MODPATH=/data/adb/modules_update/nuke-oplus
-  mkdir -p "$MODPATH"
-fi
-for f in module.prop post-fs-data.sh service.sh apps.sh netblock.sh lib.sh customize.sh uninstall.sh paths.txt netblock.txt block-daemons; do
+[ -z "$MODPATH" ] && MODPATH=/data/adb/modules_update/nuke-oplus
+mkdir -p "$MODPATH"
+for f in module.prop post-fs-data.sh service.sh netblock.sh lib.sh customize.sh uninstall.sh paths.txt daemons.txt netblock.txt hosts.txt; do
   unzip -o "$ZIPFILE" "$f" -d "$MODPATH" >&2
 done
-chmod 755 "$MODPATH/post-fs-data.sh" "$MODPATH/service.sh" "$MODPATH/apps.sh" "$MODPATH/netblock.sh" "$MODPATH/lib.sh" "$MODPATH/uninstall.sh"
-chmod 644 "$MODPATH/module.prop" "$MODPATH/paths.txt" "$MODPATH/netblock.txt"
+chmod 755 "$MODPATH"/*.sh
+chmod 644 "$MODPATH"/*.txt "$MODPATH/module.prop"
 chown -R 0:0 "$MODPATH" 2>/dev/null
-echo "- user config"
 . "$MODPATH/customize.sh"
 rm -f "$MODPATH/customize.sh"
-echo "- apply default apps"
-sh "$MODPATH/apps.sh"
-echo "- apps.sh exit=$?"
 echo "=== update-binary done $(date) ==="

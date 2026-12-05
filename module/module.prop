@@ -1,7 +1,7 @@
 id=nuke-oplus
 name=NUKE OPLUS
-version=v1.18
-versionCode=18
+version=v1.20
+versionCode=20
 author=卷卷有圆 (酷安同名)
-description=隐藏 178 个欧加/运营商预装组件（统计、诊断、推送、广告、更新等），拦截 11 个数据采集守护进程，开机给 33 个非必要组件断网；Google 电话/联系人/信息/Gboard 齐全时自动接管；连续 3 次开机失败自动停用防砖。自定义名单在 /data/adb/nuke-oplus/，更新不会覆盖。
+description=隐藏 179 个欧加/运营商预装组件（统计、诊断、推送、广告、更新、OPPO 电话/联系人/短信/搜狗输入法等），拦截 12 个数据采集守护进程，给 35 个非必要组件断网，屏蔽 129 个 OPPO/realme/一加相关域名（上报、云端下发、官网、论坛、测试服务器），锁住 stamp 事件统计库；默认电话/短信/输入法固定用 Google 电话/信息/Gboard（需先装好）；连续 3 次开机失败自动停用。名单：paths.txt、daemons.txt、netblock.txt、hosts.txt。
 updateJson=https://raw.githubusercontent.com/emovro/nuke-oplus/main/update.json

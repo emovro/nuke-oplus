@@ -15,7 +15,7 @@ com.coloros.lockassistant
 com.coloros.scenemode
 com.coloros.smartsidebar
 com.coloros.video
-#com.coloros.weather.service   天气服务：保持联网
+com.coloros.weather.service   # 天气服务：会向 mdp-usertrace-cn.heytapdownload.com 上报，断网
 com.oplus.aod
 com.oplus.appdetail
 com.oplus.camera
@@ -30,7 +30,7 @@ com.oplus.uxdesign
 com.oplus.wallpapers
 
 # ---- 欧加预装、装在用户区的应用 ----
-#com.coloros.weather2   天气：保持联网
+com.coloros.weather2   # 天气：数据来自已断网的天气服务，一起断网
 com.coloros.calendar
 com.coloros.calculator
 com.coloros.filemanager

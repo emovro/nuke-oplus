@@ -1,3 +1,6 @@
+# NUKE OPLUS 隐藏名单：每行一个系统应用目录，开机后用空目录盖住，系统就当这个应用不存在。
+# 想恢复某个应用：删掉那一行或在行首加 #，重启生效。
+
 /my_stock/non_overlay/app/OBrain
 /product/app/ADS
 /product/app/AIMemory
@@ -176,3 +179,4 @@
 /system_ext/priv-app/BeidouMsgService
 /system_ext/app/SubsystemApp
 /system_ext/app/PowerMonitor
+/system_ext/app/QCC

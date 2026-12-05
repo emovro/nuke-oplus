@@ -1,84 +1,86 @@
 #!/system/bin/sh
+# 开机早期（系统服务启动之前）执行
 MODDIR=${0%/*}
 . "$MODDIR/lib.sh"
-EMPTY=$MODDIR/empty
-LOG=$MODDIR/runtime/post-fs-data.log
-mkdir -p "$MODDIR/runtime" "$EMPTY"
-echo "[post-fs-data] $(date) start" > "$LOG"
+log_open post-fs-data
+log "start"
 
-# 重启保护：连续 3 次开机未完成 -> 自动禁用模块
-CNT_FILE=$MODDIR/runtime/reboot_count
-cnt=$(cat "$CNT_FILE" 2>/dev/null)
+# 1. 防砖：连续 3 次没开机成功就自动停用模块（service.sh 开机成功后清零）
+cnt=$(cat "$RT/reboot_count" 2>/dev/null)
 case "$cnt" in ''|*[!0-9]*) cnt=0 ;; esac
-cnt=$((cnt+1))
+cnt=$((cnt + 1))
 if [ "$cnt" -ge 3 ]; then
-  touch "$MODDIR/disable"
-  echo 0 > "$CNT_FILE"
-  echo "[post-fs-data] reboot_count=$cnt -> module auto-disabled" >> "$LOG"
+  touch "$MODDIR/disable"; echo 0 > "$RT/reboot_count"
+  log "reboot_count=$cnt -> module disabled"
   exit 0
 fi
-echo "$cnt" > "$CNT_FILE"
-echo "[post-fs-data] reboot_count=$cnt" >> "$LOG"
+echo "$cnt" > "$RT/reboot_count"
 
-# 拦截数据采集守护进程：用空文件盖住它们的可执行文件
-if [ -f "$MODDIR/block-daemons" ]; then
-  EMPTYF=$MODDIR/emptyf
-  : > "$EMPTYF"
-  for b in \
-    /system_ext/bin/ostats_pullerd \
-    /system_ext/bin/oplus_theia \
-    /system_ext/bin/oplus_gaia \
-    /system_ext/bin/ostatsd \
-    /system_ext/bin/ostats_tpd \
-    /system_ext/bin/opluscvtmanager \
-    /system_ext/bin/oplus_kevent \
-    /system_ext/bin/oplus_trace \
-    /system_ext/bin/gaiaDumpLog \
-    /system_ext/bin/bsp_kevent \
-    /system_ext/bin/midasd
-  do
-    if [ -f "$b" ] && mount --bind "$EMPTYF" "$b" 2>>"$LOG"; then
-      echo "BLOCK: $b" >> "$LOG"
-    else
-      echo "BLOCK SKIP/FAIL: $b" >> "$LOG"
-    fi
-  done
+# 2. 拦截守护进程（daemons.txt）：用空文件盖住可执行文件
+EMPTYF=$RT/emptyf
+: > "$EMPTYF"
+n=0
+for b in $(list "$MODDIR/daemons.txt"); do
+  [ -f "$b" ] && mount --bind "$EMPTYF" "$b" 2>>"$LOG" && n=$((n + 1))
+done
+log "daemons blocked: $n"
+
+# 3. 屏蔽域名（hosts.txt）：在系统 hosts 后追加指向空地址的条目，再盖回去
+HOSTS=$RT/hosts
+{
+  cat /system/etc/hosts
+  for h in $(list "$MODDIR/hosts.txt"); do echo "0.0.0.0 $h"; echo ":: $h"; done
+} > "$HOSTS"
+chmod 644 "$HOSTS"
+chcon u:object_r:system_file:s0 "$HOSTS" 2>/dev/null
+mount --bind "$HOSTS" /system/etc/hosts 2>>"$LOG" && log "hosts blocked: $(list "$MODDIR/hosts.txt" | grep -c .)"
+
+# 4. 锁住 stamp 事件统计库（exsystemservice 记录装了哪些应用、USB 调试、基站/Wi-Fi 等）：
+#    清空目录并加“不可修改”标记，标记跨重启保留，uninstall.sh 负责去掉
+STAMP=/data/persist_log/stamp
+if [ -d "$STAMP" ]; then
+  chattr -i "$STAMP" 2>/dev/null
+  rm -f "$STAMP"/stamp.db*
+  chattr +i "$STAMP" 2>>"$LOG" && log "stamp locked"
 fi
 
-# 要隐藏的目录 = 默认 paths.txt + 用户 paths-extra.txt - 用户 paths-allow.txt
-LIST=$MODDIR/runtime/paths.effective
-build_list "$MODDIR/paths.txt" "$CFG/paths-allow.txt" "$CFG/paths-extra.txt" "$LIST"
-echo "[post-fs-data] hide list: $(grep -c . "$LIST") entries" >> "$LOG"
-
-g4=0
-for p in com.google.android.dialer com.google.android.contacts com.google.android.inputmethod.latin com.google.android.apps.messaging; do
-  if ls /data/app/*/$p-* >/dev/null 2>&1; then
-    g4=$((g4+1))
-  fi
-done
-mode=oppo
-[ "$g4" = "4" ] && mode=google
-echo "[post-fs-data] google=$g4/4 mode=$mode" >> "$LOG"
+# 5. 隐藏系统应用（paths.txt）：用空目录盖住应用目录，系统就当它不存在
+EMPTY=$RT/empty
+mkdir -p "$EMPTY"
 n=0
-while read -r d; do
-  [ -z "$d" ] && continue
-  if [ "$mode" != "google" ]; then
-    case "$d" in
-      /product/priv-app/InCallUI|/product/priv-app/Contacts|/product/priv-app/Mms|/product/app/SogouInput_U_Product)
-        echo "KEEP: $d" >> "$LOG"
-        continue ;;
-    esac
-  fi
-  if [ -d "$d" ]; then
-    ctx=$(ls -Zd "$d" 2>/dev/null | awk '{print $1}')
-    [ -n "$ctx" ] && chcon "$ctx" "$EMPTY" 2>/dev/null
-    if mount --bind "$EMPTY" "$d" 2>>"$LOG"; then
-      n=$((n+1))
-    else
-      echo "BIND FAIL: $d" >> "$LOG"
-    fi
+for d in $(list "$MODDIR/paths.txt"); do
+  [ -d "$d" ] || { log "missing: $d"; continue; }
+  chcon "$(ls -Zd "$d" | awk '{print $1}')" "$EMPTY" 2>/dev/null
+  mount --bind "$EMPTY" "$d" 2>>"$LOG" && n=$((n + 1))
+done
+log "apps hidden: $n"
+
+# 6. 放行 Google 信息/电话/联系人的“自启动”和“关联启动”。
+#    安全中心被隐藏后没人放行它们，Google 信息不在后台时收到的短信会被系统丢掉。
+#    效果等于在“电池 → 应用耗电管理”里手动打开“允许自动启动/允许关联启动”。
+SDL=/data/oplus/os/startup/startup_dynamic_list.xml
+if [ ! -f "$SDL" ]; then
+  log "autostart list not found yet, skipped (it appears after the first boot)"
+else
+  tmp=$SDL.nuke
+  cat "$SDL" > "$tmp"
+  changed=0
+  for p in com.google.android.apps.messaging com.google.android.dialer com.google.android.contacts; do
+    pre=$(echo "$p" | sed 's/\./\\./g')
+    e=$(grep -o "<dynamic [^>]*pkgName=\"$pre\"[^>]*>" "$tmp" | grep 'switch="1"')
+    echo "$e" | grep -q 'type="1"' && echo "$e" | grep -q 'type="0"' && continue
+    sed -i "s#<dynamic [^>]*pkgName=\"$pre\"[^>]*>##g" "$tmp"
+    printf '<dynamic pkgName="%s" type="1" source="1" switch="1" /><dynamic pkgName="%s" type="0" source="1" switch="1" />' "$p" "$p" >> "$tmp"
+    log "autostart allowed: $p"
+    changed=1
+  done
+  if [ "$changed" = 1 ]; then
+    chown "$(stat -c %u:%g "$SDL")" "$tmp"
+    chmod "$(stat -c %a "$SDL")" "$tmp"
+    chcon "$(ls -Z "$SDL" | awk '{print $1}')" "$tmp" 2>/dev/null
+    mv -f "$tmp" "$SDL"
   else
-    echo "MISSING: $d" >> "$LOG"
+    rm -f "$tmp"
   fi
-done < "$LIST"
-echo "[post-fs-data] done bound=$n mode=$mode" >> "$LOG"
+fi
+log "end"
